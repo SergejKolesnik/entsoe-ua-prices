@@ -1,0 +1,758 @@
+{
+  "context": {
+    "cross_border_flows": [
+      {
+        "covered_export_hours": 0,
+        "covered_import_hours": 0,
+        "expected_hours": 24,
+        "export_mwh": 0,
+        "import_mwh": 0,
+        "market": "PL",
+        "net_import_mwh": 0,
+        "status": "unavailable",
+        "unit": "MWh"
+      },
+      {
+        "covered_export_hours": 0,
+        "covered_import_hours": 0,
+        "expected_hours": 24,
+        "export_mwh": 0,
+        "import_mwh": 0,
+        "market": "SK",
+        "net_import_mwh": 0,
+        "status": "unavailable",
+        "unit": "MWh"
+      },
+      {
+        "covered_export_hours": 0,
+        "covered_import_hours": 0,
+        "expected_hours": 24,
+        "export_mwh": 0,
+        "import_mwh": 0,
+        "market": "HU",
+        "net_import_mwh": 0,
+        "status": "unavailable",
+        "unit": "MWh"
+      },
+      {
+        "covered_export_hours": 0,
+        "covered_import_hours": 0,
+        "expected_hours": 24,
+        "export_mwh": 0,
+        "import_mwh": 0,
+        "market": "RO",
+        "net_import_mwh": 0,
+        "status": "unavailable",
+        "unit": "MWh"
+      }
+    ],
+    "forecast": {
+      "absolute_error_p80": 2605,
+      "backtest_mae": 1535.537295104385,
+      "backtest_rmse": 2430.0434654991736,
+      "hourly": [
+        {
+          "delivery_start_utc": "2026-12-02T22:00:00Z",
+          "interval_high": 14605,
+          "interval_low": 9395,
+          "method": "previous_day",
+          "predicted_price": 12000,
+          "sample_count": 1
+        },
+        {
+          "delivery_start_utc": "2026-12-02T23:00:00Z",
+          "interval_high": 12605,
+          "interval_low": 7395,
+          "method": "previous_day",
+          "predicted_price": 10000,
+          "sample_count": 1
+        },
+        {
+          "delivery_start_utc": "2026-12-03T00:00:00Z",
+          "interval_high": 9082,
+          "interval_low": 3872,
+          "method": "previous_day",
+          "predicted_price": 6477,
+          "sample_count": 1
+        },
+        {
+          "delivery_start_utc": "2026-12-03T01:00:00Z",
+          "interval_high": 8075,
+          "interval_low": 2865,
+          "method": "previous_day",
+          "predicted_price": 5470,
+          "sample_count": 1
+        },
+        {
+          "delivery_start_utc": "2026-12-03T02:00:00Z",
+          "interval_high": 8075,
+          "interval_low": 2865,
+          "method": "previous_day",
+          "predicted_price": 5470,
+          "sample_count": 1
+        },
+        {
+          "delivery_start_utc": "2026-12-03T03:00:00Z",
+          "interval_high": 10605,
+          "interval_low": 5395,
+          "method": "previous_day",
+          "predicted_price": 8000,
+          "sample_count": 1
+        },
+        {
+          "delivery_start_utc": "2026-12-03T04:00:00Z",
+          "interval_high": 10605,
+          "interval_low": 5395,
+          "method": "previous_day",
+          "predicted_price": 8000,
+          "sample_count": 1
+        },
+        {
+          "delivery_start_utc": "2026-12-03T05:00:00Z",
+          "interval_high": 15605,
+          "interval_low": 10395,
+          "method": "previous_day",
+          "predicted_price": 13000,
+          "sample_count": 1
+        },
+        {
+          "delivery_start_utc": "2026-12-03T06:00:00Z",
+          "interval_high": 17443.1,
+          "interval_low": 12233.1,
+          "method": "previous_day",
+          "predicted_price": 14838.1,
+          "sample_count": 1
+        },
+        {
+          "delivery_start_utc": "2026-12-03T07:00:00Z",
+          "interval_high": 11605,
+          "interval_low": 6395,
+          "method": "previous_day",
+          "predicted_price": 9000,
+          "sample_count": 1
+        },
+        {
+          "delivery_start_utc": "2026-12-03T08:00:00Z",
+          "interval_high": 10105,
+          "interval_low": 4895,
+          "method": "previous_day",
+          "predicted_price": 7500,
+          "sample_count": 1
+        },
+        {
+          "delivery_start_utc": "2026-12-03T09:00:00Z",
+          "interval_high": 9301.47,
+          "interval_low": 4091.47,
+          "method": "previous_day",
+          "predicted_price": 6696.47,
+          "sample_count": 1
+        },
+        {
+          "delivery_start_utc": "2026-12-03T10:00:00Z",
+          "interval_high": 8605,
+          "interval_low": 3395,
+          "method": "previous_day",
+          "predicted_price": 6000,
+          "sample_count": 1
+        },
+        {
+          "delivery_start_utc": "2026-12-03T11:00:00Z",
+          "interval_high": 9605,
+          "interval_low": 4395,
+          "method": "previous_day",
+          "predicted_price": 7000,
+          "sample_count": 1
+        },
+        {
+          "delivery_start_utc": "2026-12-03T12:00:00Z",
+          "interval_high": 15837,
+          "interval_low": 10627,
+          "method": "previous_day",
+          "predicted_price": 13232,
+          "sample_count": 1
+        },
+        {
+          "delivery_start_utc": "2026-12-03T13:00:00Z",
+          "interval_high": 17447.3,
+          "interval_low": 12237.3,
+          "method": "previous_day",
+          "predicted_price": 14842.3,
+          "sample_count": 1
+        },
+        {
+          "delivery_start_utc": "2026-12-03T14:00:00Z",
+          "interval_high": 17105,
+          "interval_low": 11895,
+          "method": "previous_day",
+          "predicted_price": 14500,
+          "sample_count": 1
+        },
+        {
+          "delivery_start_utc": "2026-12-03T15:00:00Z",
+          "interval_high": 16205,
+          "interval_low": 10995,
+          "method": "previous_day",
+          "predicted_price": 13600,
+          "sample_count": 1
+        },
+        {
+          "delivery_start_utc": "2026-12-03T16:00:00Z",
+          "interval_high": 17105,
+          "interval_low": 11895,
+          "method": "previous_day",
+          "predicted_price": 14500,
+          "sample_count": 1
+        },
+        {
+          "delivery_start_utc": "2026-12-03T17:00:00Z",
+          "interval_high": 17579.36,
+          "interval_low": 12369.36,
+          "method": "previous_day",
+          "predicted_price": 14974.36,
+          "sample_count": 1
+        },
+        {
+          "delivery_start_utc": "2026-12-03T18:00:00Z",
+          "interval_high": 17580.36,
+          "interval_low": 12370.36,
+          "method": "previous_day",
+          "predicted_price": 14975.36,
+          "sample_count": 1
+        },
+        {
+          "delivery_start_utc": "2026-12-03T19:00:00Z",
+          "interval_high": 17578.1,
+          "interval_low": 12368.1,
+          "method": "previous_day",
+          "predicted_price": 14973.1,
+          "sample_count": 1
+        },
+        {
+          "delivery_start_utc": "2026-12-03T20:00:00Z",
+          "interval_high": 17578.53,
+          "interval_low": 12368.53,
+          "method": "previous_day",
+          "predicted_price": 14973.53,
+          "sample_count": 1
+        },
+        {
+          "delivery_start_utc": "2026-12-03T21:00:00Z",
+          "interval_high": 15074,
+          "interval_low": 9864,
+          "method": "previous_day",
+          "predicted_price": 12469,
+          "sample_count": 1
+        }
+      ],
+      "issued_at_utc": "2026-12-01T11:15:21.619356Z",
+      "model_name": "previous_day",
+      "model_version": "baseline-v1",
+      "period_count": 24,
+      "status": "complete",
+      "training_cutoff_date": "2026-12-02"
+    },
+    "fx": {
+      "currency": "EUR",
+      "effective_date": null,
+      "rate_uah_per_eur": null,
+      "status": "unavailable"
+    },
+    "neighbor_markets": [
+      {
+        "average_price": null,
+        "bidding_zone": "10YPL-AREA-----S",
+        "currency": "EUR",
+        "hourly": [],
+        "market": "PL",
+        "name": "Польща",
+        "period_count": 0,
+        "status": "unavailable",
+        "unit": "EUR/MWh"
+      },
+      {
+        "average_price": null,
+        "bidding_zone": "10YSK-SEPS-----K",
+        "currency": "EUR",
+        "hourly": [],
+        "market": "SK",
+        "name": "Словаччина",
+        "period_count": 0,
+        "status": "unavailable",
+        "unit": "EUR/MWh"
+      },
+      {
+        "average_price": null,
+        "bidding_zone": "10YHU-MAVIR----U",
+        "currency": "EUR",
+        "hourly": [],
+        "market": "HU",
+        "name": "Угорщина",
+        "period_count": 0,
+        "status": "unavailable",
+        "unit": "EUR/MWh"
+      },
+      {
+        "average_price": null,
+        "bidding_zone": "10YRO-TEL------P",
+        "currency": "EUR",
+        "hourly": [],
+        "market": "RO",
+        "name": "Румунія",
+        "period_count": 0,
+        "status": "unavailable",
+        "unit": "EUR/MWh"
+      }
+    ],
+    "weather": {
+      "expected_location_count": 6,
+      "location_count": 6,
+      "locations": [
+        {
+          "average_cloud_cover_percent": 26,
+          "average_temperature_c": -3.7,
+          "average_wind_speed_100m_kmh": 14.2,
+          "forecast_vintage_utc": "2026-11-30T14:00:00Z",
+          "location_id": "KYIV",
+          "period_count": 2,
+          "status": "incomplete",
+          "total_shortwave_radiation_whm2": 0
+        },
+        {
+          "average_cloud_cover_percent": 41,
+          "average_temperature_c": -8.1,
+          "average_wind_speed_100m_kmh": 19.7,
+          "forecast_vintage_utc": "2026-11-30T14:00:00Z",
+          "location_id": "LVIV",
+          "period_count": 2,
+          "status": "incomplete",
+          "total_shortwave_radiation_whm2": 0
+        },
+        {
+          "average_cloud_cover_percent": 66,
+          "average_temperature_c": -4.25,
+          "average_wind_speed_100m_kmh": 11.85,
+          "forecast_vintage_utc": "2026-11-30T14:00:00Z",
+          "location_id": "VIN",
+          "period_count": 2,
+          "status": "incomplete",
+          "total_shortwave_radiation_whm2": 0
+        },
+        {
+          "average_cloud_cover_percent": 45,
+          "average_temperature_c": -4,
+          "average_wind_speed_100m_kmh": 23.6,
+          "forecast_vintage_utc": "2026-11-30T14:00:00Z",
+          "location_id": "ODESA",
+          "period_count": 2,
+          "status": "incomplete",
+          "total_shortwave_radiation_whm2": 0
+        },
+        {
+          "average_cloud_cover_percent": 71.5,
+          "average_temperature_c": -3.6,
+          "average_wind_speed_100m_kmh": 4.15,
+          "forecast_vintage_utc": "2026-11-30T14:00:00Z",
+          "location_id": "DNIPRO",
+          "period_count": 2,
+          "status": "incomplete",
+          "total_shortwave_radiation_whm2": 0
+        },
+        {
+          "average_cloud_cover_percent": 68,
+          "average_temperature_c": -3.6,
+          "average_wind_speed_100m_kmh": 4.35,
+          "forecast_vintage_utc": "2026-11-30T14:00:00Z",
+          "location_id": "KHARKIV",
+          "period_count": 2,
+          "status": "incomplete",
+          "total_shortwave_radiation_whm2": 0
+        }
+      ],
+      "status": "partial"
+    }
+  },
+  "delivery_date": "2026-12-03",
+  "generated_at": "2026-12-02T13:14:23.574903Z",
+  "hourly": [
+    {
+      "bidding_zone": "UA-IPS",
+      "currency": "UAH",
+      "delivery_end_utc": "2026-12-02T23:00:00Z",
+      "delivery_start_local": "2026-12-03T00:00:00+02:00",
+      "delivery_start_utc": "2026-12-02T22:00:00Z",
+      "local_fold": 0,
+      "local_hour": 0,
+      "market": "day_ahead",
+      "price": 9000,
+      "settlement_period": 1,
+      "volume_mwh": 3815.5
+    },
+    {
+      "bidding_zone": "UA-IPS",
+      "currency": "UAH",
+      "delivery_end_utc": "2026-12-03T00:00:00Z",
+      "delivery_start_local": "2026-12-03T01:00:00+02:00",
+      "delivery_start_utc": "2026-12-02T23:00:00Z",
+      "local_fold": 0,
+      "local_hour": 1,
+      "market": "day_ahead",
+      "price": 7500,
+      "settlement_period": 2,
+      "volume_mwh": 3405
+    },
+    {
+      "bidding_zone": "UA-IPS",
+      "currency": "UAH",
+      "delivery_end_utc": "2026-12-03T01:00:00Z",
+      "delivery_start_local": "2026-12-03T02:00:00+02:00",
+      "delivery_start_utc": "2026-12-03T00:00:00Z",
+      "local_fold": 0,
+      "local_hour": 2,
+      "market": "day_ahead",
+      "price": 7044.44,
+      "settlement_period": 3,
+      "volume_mwh": 3153.5
+    },
+    {
+      "bidding_zone": "UA-IPS",
+      "currency": "UAH",
+      "delivery_end_utc": "2026-12-03T02:00:00Z",
+      "delivery_start_local": "2026-12-03T03:00:00+02:00",
+      "delivery_start_utc": "2026-12-03T01:00:00Z",
+      "local_fold": 0,
+      "local_hour": 3,
+      "market": "day_ahead",
+      "price": 6300,
+      "settlement_period": 4,
+      "volume_mwh": 3094.3
+    },
+    {
+      "bidding_zone": "UA-IPS",
+      "currency": "UAH",
+      "delivery_end_utc": "2026-12-03T03:00:00Z",
+      "delivery_start_local": "2026-12-03T04:00:00+02:00",
+      "delivery_start_utc": "2026-12-03T02:00:00Z",
+      "local_fold": 0,
+      "local_hour": 4,
+      "market": "day_ahead",
+      "price": 6006.06,
+      "settlement_period": 5,
+      "volume_mwh": 3099.1
+    },
+    {
+      "bidding_zone": "UA-IPS",
+      "currency": "UAH",
+      "delivery_end_utc": "2026-12-03T04:00:00Z",
+      "delivery_start_local": "2026-12-03T05:00:00+02:00",
+      "delivery_start_utc": "2026-12-03T03:00:00Z",
+      "local_fold": 0,
+      "local_hour": 5,
+      "market": "day_ahead",
+      "price": 6750,
+      "settlement_period": 6,
+      "volume_mwh": 3064.4
+    },
+    {
+      "bidding_zone": "UA-IPS",
+      "currency": "UAH",
+      "delivery_end_utc": "2026-12-03T05:00:00Z",
+      "delivery_start_local": "2026-12-03T06:00:00+02:00",
+      "delivery_start_utc": "2026-12-03T04:00:00Z",
+      "local_fold": 0,
+      "local_hour": 6,
+      "market": "day_ahead",
+      "price": 8000,
+      "settlement_period": 7,
+      "volume_mwh": 3172.8
+    },
+    {
+      "bidding_zone": "UA-IPS",
+      "currency": "UAH",
+      "delivery_end_utc": "2026-12-03T06:00:00Z",
+      "delivery_start_local": "2026-12-03T07:00:00+02:00",
+      "delivery_start_utc": "2026-12-03T05:00:00Z",
+      "local_fold": 0,
+      "local_hour": 7,
+      "market": "day_ahead",
+      "price": 14300,
+      "settlement_period": 8,
+      "volume_mwh": 3888.7
+    },
+    {
+      "bidding_zone": "UA-IPS",
+      "currency": "UAH",
+      "delivery_end_utc": "2026-12-03T07:00:00Z",
+      "delivery_start_local": "2026-12-03T08:00:00+02:00",
+      "delivery_start_utc": "2026-12-03T06:00:00Z",
+      "local_fold": 0,
+      "local_hour": 8,
+      "market": "day_ahead",
+      "price": 14837.9,
+      "settlement_period": 9,
+      "volume_mwh": 4209.7
+    },
+    {
+      "bidding_zone": "UA-IPS",
+      "currency": "UAH",
+      "delivery_end_utc": "2026-12-03T08:00:00Z",
+      "delivery_start_local": "2026-12-03T09:00:00+02:00",
+      "delivery_start_utc": "2026-12-03T07:00:00Z",
+      "local_fold": 0,
+      "local_hour": 9,
+      "market": "day_ahead",
+      "price": 12000,
+      "settlement_period": 10,
+      "volume_mwh": 4084.5
+    },
+    {
+      "bidding_zone": "UA-IPS",
+      "currency": "UAH",
+      "delivery_end_utc": "2026-12-03T09:00:00Z",
+      "delivery_start_local": "2026-12-03T10:00:00+02:00",
+      "delivery_start_utc": "2026-12-03T08:00:00Z",
+      "local_fold": 0,
+      "local_hour": 10,
+      "market": "day_ahead",
+      "price": 9501.91,
+      "settlement_period": 11,
+      "volume_mwh": 4045.5
+    },
+    {
+      "bidding_zone": "UA-IPS",
+      "currency": "UAH",
+      "delivery_end_utc": "2026-12-03T10:00:00Z",
+      "delivery_start_local": "2026-12-03T11:00:00+02:00",
+      "delivery_start_utc": "2026-12-03T09:00:00Z",
+      "local_fold": 0,
+      "local_hour": 11,
+      "market": "day_ahead",
+      "price": 6477,
+      "settlement_period": 12,
+      "volume_mwh": 3915.2
+    },
+    {
+      "bidding_zone": "UA-IPS",
+      "currency": "UAH",
+      "delivery_end_utc": "2026-12-03T11:00:00Z",
+      "delivery_start_local": "2026-12-03T12:00:00+02:00",
+      "delivery_start_utc": "2026-12-03T10:00:00Z",
+      "local_fold": 0,
+      "local_hour": 12,
+      "market": "day_ahead",
+      "price": 5999,
+      "settlement_period": 13,
+      "volume_mwh": 3826.2
+    },
+    {
+      "bidding_zone": "UA-IPS",
+      "currency": "UAH",
+      "delivery_end_utc": "2026-12-03T12:00:00Z",
+      "delivery_start_local": "2026-12-03T13:00:00+02:00",
+      "delivery_start_utc": "2026-12-03T11:00:00Z",
+      "local_fold": 0,
+      "local_hour": 13,
+      "market": "day_ahead",
+      "price": 7000,
+      "settlement_period": 14,
+      "volume_mwh": 3761.8
+    },
+    {
+      "bidding_zone": "UA-IPS",
+      "currency": "UAH",
+      "delivery_end_utc": "2026-12-03T13:00:00Z",
+      "delivery_start_local": "2026-12-03T14:00:00+02:00",
+      "delivery_start_utc": "2026-12-03T12:00:00Z",
+      "local_fold": 0,
+      "local_hour": 14,
+      "market": "day_ahead",
+      "price": 13200,
+      "settlement_period": 15,
+      "volume_mwh": 3756.6
+    },
+    {
+      "bidding_zone": "UA-IPS",
+      "currency": "UAH",
+      "delivery_end_utc": "2026-12-03T14:00:00Z",
+      "delivery_start_local": "2026-12-03T15:00:00+02:00",
+      "delivery_start_utc": "2026-12-03T13:00:00Z",
+      "local_fold": 0,
+      "local_hour": 15,
+      "market": "day_ahead",
+      "price": 10990,
+      "settlement_period": 16,
+      "volume_mwh": 3630.8
+    },
+    {
+      "bidding_zone": "UA-IPS",
+      "currency": "UAH",
+      "delivery_end_utc": "2026-12-03T15:00:00Z",
+      "delivery_start_local": "2026-12-03T16:00:00+02:00",
+      "delivery_start_utc": "2026-12-03T14:00:00Z",
+      "local_fold": 0,
+      "local_hour": 16,
+      "market": "day_ahead",
+      "price": 14000,
+      "settlement_period": 17,
+      "volume_mwh": 3685.5
+    },
+    {
+      "bidding_zone": "UA-IPS",
+      "currency": "UAH",
+      "delivery_end_utc": "2026-12-03T16:00:00Z",
+      "delivery_start_local": "2026-12-03T17:00:00+02:00",
+      "delivery_start_utc": "2026-12-03T15:00:00Z",
+      "local_fold": 0,
+      "local_hour": 17,
+      "market": "day_ahead",
+      "price": 13000,
+      "settlement_period": 18,
+      "volume_mwh": 3733.3
+    },
+    {
+      "bidding_zone": "UA-IPS",
+      "currency": "UAH",
+      "delivery_end_utc": "2026-12-03T17:00:00Z",
+      "delivery_start_local": "2026-12-03T18:00:00+02:00",
+      "delivery_start_utc": "2026-12-03T16:00:00Z",
+      "local_fold": 0,
+      "local_hour": 18,
+      "market": "day_ahead",
+      "price": 11990,
+      "settlement_period": 19,
+      "volume_mwh": 3664.3
+    },
+    {
+      "bidding_zone": "UA-IPS",
+      "currency": "UAH",
+      "delivery_end_utc": "2026-12-03T18:00:00Z",
+      "delivery_start_local": "2026-12-03T19:00:00+02:00",
+      "delivery_start_utc": "2026-12-03T17:00:00Z",
+      "local_fold": 0,
+      "local_hour": 19,
+      "market": "day_ahead",
+      "price": 12500,
+      "settlement_period": 20,
+      "volume_mwh": 3865.9
+    },
+    {
+      "bidding_zone": "UA-IPS",
+      "currency": "UAH",
+      "delivery_end_utc": "2026-12-03T19:00:00Z",
+      "delivery_start_local": "2026-12-03T20:00:00+02:00",
+      "delivery_start_utc": "2026-12-03T18:00:00Z",
+      "local_fold": 0,
+      "local_hour": 20,
+      "market": "day_ahead",
+      "price": 13000,
+      "settlement_period": 21,
+      "volume_mwh": 4014.6
+    },
+    {
+      "bidding_zone": "UA-IPS",
+      "currency": "UAH",
+      "delivery_end_utc": "2026-12-03T20:00:00Z",
+      "delivery_start_local": "2026-12-03T21:00:00+02:00",
+      "delivery_start_utc": "2026-12-03T19:00:00Z",
+      "local_fold": 0,
+      "local_hour": 21,
+      "market": "day_ahead",
+      "price": 12500,
+      "settlement_period": 22,
+      "volume_mwh": 3965.6
+    },
+    {
+      "bidding_zone": "UA-IPS",
+      "currency": "UAH",
+      "delivery_end_utc": "2026-12-03T21:00:00Z",
+      "delivery_start_local": "2026-12-03T22:00:00+02:00",
+      "delivery_start_utc": "2026-12-03T20:00:00Z",
+      "local_fold": 0,
+      "local_hour": 22,
+      "market": "day_ahead",
+      "price": 10988.97,
+      "settlement_period": 23,
+      "volume_mwh": 3753.5
+    },
+    {
+      "bidding_zone": "UA-IPS",
+      "currency": "UAH",
+      "delivery_end_utc": "2026-12-03T22:00:00Z",
+      "delivery_start_local": "2026-12-03T23:00:00+02:00",
+      "delivery_start_utc": "2026-12-03T21:00:00Z",
+      "local_fold": 0,
+      "local_hour": 23,
+      "market": "day_ahead",
+      "price": 7350,
+      "settlement_period": 24,
+      "volume_mwh": 3295.5
+    }
+  ],
+  "quality": {
+    "actual_period_count": 24,
+    "complete_period_count": 24,
+    "expected_period_count": 24,
+    "freshness_status": "current",
+    "latest_available_delivery_date": "2026-12-03",
+    "status": "complete"
+  },
+  "schema_version": "1.0",
+  "semantics": {
+    "null_policy": "missing_values_are_null_and_never_imputed_as_zero",
+    "price_currency": "UAH",
+    "price_unit": "UAH/MWh",
+    "vat": "not_asserted_by_source_contract",
+    "volume_unit": "MWh"
+  },
+  "source_provenance": {
+    "forecast": {
+      "kind": "frozen_baseline",
+      "source": "RDN Market Intelligence"
+    },
+    "fx": {
+      "source": "National Bank of Ukraine"
+    },
+    "neighbor_prices_and_flows": {
+      "source": "ENTSO-E Transparency Platform"
+    },
+    "ukrainian_dam": {
+      "bidding_zone": "UA-IPS",
+      "latest_collection_attempt": {
+        "attempted_at_utc": "2026-12-02T13:00:04.895545Z",
+        "delivery_date": "2026-12-03",
+        "inserted_records": 0,
+        "status": "collected"
+      },
+      "latest_ingested_at": "2026-12-02T11:02:13.525449Z",
+      "source": "Market Operator of Ukraine",
+      "source_id": "operator_market"
+    },
+    "weather": {
+      "interpretation": "regional_points_unweighted",
+      "source": "Open-Meteo"
+    }
+  },
+  "status": "complete",
+  "summary": {
+    "average_price": 10009.803333333333,
+    "maximum_price": 14837.9,
+    "minimum_price": 5999,
+    "prior_day": {
+      "absolute_change": -927.3308333333337,
+      "actual_period_count": 24,
+      "average_price": 10937.134166666667,
+      "delivery_date": "2026-12-02",
+      "expected_period_count": 24,
+      "percent_change": -8.478736926896072,
+      "status": "complete"
+    },
+    "total_volume_mwh": 87901.8,
+    "trailing_7_days": {
+      "absolute_change": 559.4894047619049,
+      "average_price": 9450.313928571428,
+      "complete_days": 7,
+      "percent_change": 5.920326128747778,
+      "status": "complete"
+    }
+  },
+  "timezone": "Europe/Kyiv"
+}
