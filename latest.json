@@ -253,31 +253,225 @@
     },
     "fx": {
       "currency": "EUR",
-      "effective_date": null,
-      "rate_uah_per_eur": null,
-      "status": "unavailable"
+      "effective_date": "2026-12-16",
+      "rate_uah_per_eur": 48.6681,
+      "status": "available"
     },
     "neighbor_markets": [
       {
-        "average_price": null,
+        "average_price": 159.989375,
         "bidding_zone": "10YPL-AREA-----S",
         "currency": "EUR",
-        "hourly": [],
+        "hourly": [
+          {
+            "delivery_start_utc": "2026-12-15T22:00:00Z",
+            "price": 154.0025
+          },
+          {
+            "delivery_start_utc": "2026-12-15T23:00:00Z",
+            "price": 156.825
+          },
+          {
+            "delivery_start_utc": "2026-12-16T00:00:00Z",
+            "price": 142.475
+          },
+          {
+            "delivery_start_utc": "2026-12-16T01:00:00Z",
+            "price": 134.7425
+          },
+          {
+            "delivery_start_utc": "2026-12-16T02:00:00Z",
+            "price": 137.1825
+          },
+          {
+            "delivery_start_utc": "2026-12-16T03:00:00Z",
+            "price": 134.325
+          },
+          {
+            "delivery_start_utc": "2026-12-16T04:00:00Z",
+            "price": 146.5
+          },
+          {
+            "delivery_start_utc": "2026-12-16T05:00:00Z",
+            "price": 154.955
+          },
+          {
+            "delivery_start_utc": "2026-12-16T06:00:00Z",
+            "price": 153.205
+          },
+          {
+            "delivery_start_utc": "2026-12-16T07:00:00Z",
+            "price": 168.0125
+          },
+          {
+            "delivery_start_utc": "2026-12-16T08:00:00Z",
+            "price": 159.6575
+          },
+          {
+            "delivery_start_utc": "2026-12-16T09:00:00Z",
+            "price": 154.225
+          },
+          {
+            "delivery_start_utc": "2026-12-16T10:00:00Z",
+            "price": 145.72
+          },
+          {
+            "delivery_start_utc": "2026-12-16T11:00:00Z",
+            "price": 152.2625
+          },
+          {
+            "delivery_start_utc": "2026-12-16T12:00:00Z",
+            "price": 156.9775
+          },
+          {
+            "delivery_start_utc": "2026-12-16T13:00:00Z",
+            "price": 170
+          },
+          {
+            "delivery_start_utc": "2026-12-16T14:00:00Z",
+            "price": 184.1
+          },
+          {
+            "delivery_start_utc": "2026-12-16T15:00:00Z",
+            "price": 193.8825
+          },
+          {
+            "delivery_start_utc": "2026-12-16T16:00:00Z",
+            "price": 190.245
+          },
+          {
+            "delivery_start_utc": "2026-12-16T17:00:00Z",
+            "price": 165.7775
+          },
+          {
+            "delivery_start_utc": "2026-12-16T18:00:00Z",
+            "price": 183.7875
+          },
+          {
+            "delivery_start_utc": "2026-12-16T19:00:00Z",
+            "price": 188.21
+          },
+          {
+            "delivery_start_utc": "2026-12-16T20:00:00Z",
+            "price": 153.02
+          },
+          {
+            "delivery_start_utc": "2026-12-16T21:00:00Z",
+            "price": 159.655
+          }
+        ],
         "market": "PL",
         "name": "Польща",
-        "period_count": 0,
-        "status": "unavailable",
+        "period_count": 24,
+        "status": "complete",
         "unit": "EUR/MWh"
       },
       {
-        "average_price": null,
+        "average_price": 214.62489583333334,
         "bidding_zone": "10YSK-SEPS-----K",
         "currency": "EUR",
-        "hourly": [],
+        "hourly": [
+          {
+            "delivery_start_utc": "2026-12-15T22:00:00Z",
+            "price": 172
+          },
+          {
+            "delivery_start_utc": "2026-12-15T23:00:00Z",
+            "price": 192.5875
+          },
+          {
+            "delivery_start_utc": "2026-12-16T00:00:00Z",
+            "price": 197.995
+          },
+          {
+            "delivery_start_utc": "2026-12-16T01:00:00Z",
+            "price": 223.56
+          },
+          {
+            "delivery_start_utc": "2026-12-16T02:00:00Z",
+            "price": 144.5075
+          },
+          {
+            "delivery_start_utc": "2026-12-16T03:00:00Z",
+            "price": 166.64
+          },
+          {
+            "delivery_start_utc": "2026-12-16T04:00:00Z",
+            "price": 286.595
+          },
+          {
+            "delivery_start_utc": "2026-12-16T05:00:00Z",
+            "price": 271.255
+          },
+          {
+            "delivery_start_utc": "2026-12-16T06:00:00Z",
+            "price": 203.255
+          },
+          {
+            "delivery_start_utc": "2026-12-16T07:00:00Z",
+            "price": 256.48
+          },
+          {
+            "delivery_start_utc": "2026-12-16T08:00:00Z",
+            "price": 235.85
+          },
+          {
+            "delivery_start_utc": "2026-12-16T09:00:00Z",
+            "price": 242.0325
+          },
+          {
+            "delivery_start_utc": "2026-12-16T10:00:00Z",
+            "price": 208.325
+          },
+          {
+            "delivery_start_utc": "2026-12-16T11:00:00Z",
+            "price": 204.84
+          },
+          {
+            "delivery_start_utc": "2026-12-16T12:00:00Z",
+            "price": 207.505
+          },
+          {
+            "delivery_start_utc": "2026-12-16T13:00:00Z",
+            "price": 235.3525
+          },
+          {
+            "delivery_start_utc": "2026-12-16T14:00:00Z",
+            "price": 194.995
+          },
+          {
+            "delivery_start_utc": "2026-12-16T15:00:00Z",
+            "price": 191.6225
+          },
+          {
+            "delivery_start_utc": "2026-12-16T16:00:00Z",
+            "price": 199.2675
+          },
+          {
+            "delivery_start_utc": "2026-12-16T17:00:00Z",
+            "price": 281.19
+          },
+          {
+            "delivery_start_utc": "2026-12-16T18:00:00Z",
+            "price": 202.19
+          },
+          {
+            "delivery_start_utc": "2026-12-16T19:00:00Z",
+            "price": 215.96
+          },
+          {
+            "delivery_start_utc": "2026-12-16T20:00:00Z",
+            "price": 169.0225
+          },
+          {
+            "delivery_start_utc": "2026-12-16T21:00:00Z",
+            "price": 247.97
+          }
+        ],
         "market": "SK",
         "name": "Словаччина",
-        "period_count": 0,
-        "status": "unavailable",
+        "period_count": 24,
+        "status": "complete",
         "unit": "EUR/MWh"
       },
       {
@@ -308,71 +502,71 @@
       "location_count": 6,
       "locations": [
         {
-          "average_cloud_cover_percent": 96.83333333333333,
-          "average_temperature_c": -1.7125,
-          "average_wind_speed_100m_kmh": 20.608333333333334,
-          "forecast_vintage_utc": "2026-12-15T12:00:00Z",
+          "average_cloud_cover_percent": 96.79166666666667,
+          "average_temperature_c": -1.9583333333333333,
+          "average_wind_speed_100m_kmh": 16.429166666666667,
+          "forecast_vintage_utc": "2026-12-16T07:00:00Z",
           "location_id": "KYIV",
           "period_count": 24,
           "status": "complete",
-          "total_shortwave_radiation_whm2": 238
+          "total_shortwave_radiation_whm2": 315
         },
         {
           "average_cloud_cover_percent": 100,
-          "average_temperature_c": 1.8291666666666666,
-          "average_wind_speed_100m_kmh": 36.13333333333333,
-          "forecast_vintage_utc": "2026-12-15T12:00:00Z",
+          "average_temperature_c": 1.6458333333333333,
+          "average_wind_speed_100m_kmh": 34.34166666666667,
+          "forecast_vintage_utc": "2026-12-16T07:00:00Z",
           "location_id": "LVIV",
           "period_count": 24,
           "status": "complete",
-          "total_shortwave_radiation_whm2": 114
+          "total_shortwave_radiation_whm2": 61
         },
         {
-          "average_cloud_cover_percent": 94.16666666666667,
-          "average_temperature_c": -1.2625,
-          "average_wind_speed_100m_kmh": 25.75,
-          "forecast_vintage_utc": "2026-12-15T12:00:00Z",
+          "average_cloud_cover_percent": 94.20833333333333,
+          "average_temperature_c": -1.7458333333333333,
+          "average_wind_speed_100m_kmh": 21.829166666666666,
+          "forecast_vintage_utc": "2026-12-16T07:00:00Z",
           "location_id": "VIN",
           "period_count": 24,
           "status": "complete",
-          "total_shortwave_radiation_whm2": 165
+          "total_shortwave_radiation_whm2": 182
         },
         {
-          "average_cloud_cover_percent": 65.66666666666667,
-          "average_temperature_c": -1.0416666666666667,
-          "average_wind_speed_100m_kmh": 19.016666666666666,
-          "forecast_vintage_utc": "2026-12-15T12:00:00Z",
+          "average_cloud_cover_percent": 76.04166666666667,
+          "average_temperature_c": -1.7333333333333334,
+          "average_wind_speed_100m_kmh": 14.508333333333333,
+          "forecast_vintage_utc": "2026-12-16T07:00:00Z",
           "location_id": "ODESA",
           "period_count": 24,
           "status": "complete",
-          "total_shortwave_radiation_whm2": 969
+          "total_shortwave_radiation_whm2": 750
         },
         {
-          "average_cloud_cover_percent": 78.08333333333333,
-          "average_temperature_c": -3.9208333333333334,
-          "average_wind_speed_100m_kmh": 15.3125,
-          "forecast_vintage_utc": "2026-12-15T12:00:00Z",
+          "average_cloud_cover_percent": 79.08333333333333,
+          "average_temperature_c": -4.016666666666667,
+          "average_wind_speed_100m_kmh": 10.3375,
+          "forecast_vintage_utc": "2026-12-16T07:00:00Z",
           "location_id": "DNIPRO",
           "period_count": 24,
           "status": "complete",
-          "total_shortwave_radiation_whm2": 843
+          "total_shortwave_radiation_whm2": 1038
         },
         {
-          "average_cloud_cover_percent": 84.625,
-          "average_temperature_c": -7.5125,
-          "average_wind_speed_100m_kmh": 12.7625,
-          "forecast_vintage_utc": "2026-12-15T12:00:00Z",
+          "average_cloud_cover_percent": 53.791666666666664,
+          "average_temperature_c": -7.966666666666667,
+          "average_wind_speed_100m_kmh": 9.95,
+          "forecast_vintage_utc": "2026-12-16T07:00:00Z",
           "location_id": "KHARKIV",
           "period_count": 24,
           "status": "complete",
-          "total_shortwave_radiation_whm2": 766
+          "total_shortwave_radiation_whm2": 1105
         }
       ],
       "status": "complete"
     }
   },
   "delivery_date": "2026-12-16",
-  "generated_at": "2026-12-15T12:10:38.641311Z",
+  "generated_at": "2026-12-16T07:27:16.208220Z",
   "hourly": [
     {
       "bidding_zone": "UA-IPS",
@@ -717,10 +911,10 @@
     "ukrainian_dam": {
       "bidding_zone": "UA-IPS",
       "latest_collection_attempt": {
-        "attempted_at_utc": "2026-12-15T12:00:06.002147Z",
-        "delivery_date": "2026-12-16",
+        "attempted_at_utc": "2026-12-16T06:17:12.049691Z",
+        "delivery_date": "2026-12-17",
         "inserted_records": 0,
-        "status": "collected"
+        "status": "unpublished"
       },
       "latest_ingested_at": "2026-12-15T11:15:12.118674Z",
       "source": "Market Operator of Ukraine",
