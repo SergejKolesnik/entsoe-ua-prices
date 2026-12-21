@@ -32,6 +32,7 @@ on:
           - context
           - gas_indices
           - gas_procurement
+          - check_gas_procurement
           - power_profile
           - gas_fact
           - diagnose_operator
@@ -179,7 +180,7 @@ jobs:
 
   gas_procurement:
     if: >-
-      (github.event_name == 'workflow_dispatch' && inputs.task == 'gas_procurement') ||
+      (github.event_name == 'workflow_dispatch' && (inputs.task == 'gas_procurement' || inputs.task == 'check_gas_procurement')) ||
       (github.event_name == 'schedule' && github.event.schedule == '15 10 * * *')
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -187,7 +188,6 @@ jobs:
       contents: read
       id-token: write
     env:
-      DATABASE_URL: ${{ secrets.DATABASE_URL }}
       GAS_SPREADSHEET_ID: ${{ secrets.GAS_SPREADSHEET_ID }}
       PYTHONPATH: src
     steps:
@@ -200,7 +200,7 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Verify gas import configuration
         shell: bash
-        run: test -n "$DATABASE_URL" && test -n "$GAS_SPREADSHEET_ID" && test -n "${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}"
+        run: test -n "$GAS_SPREADSHEET_ID" && test -n "${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}"
       - name: Authenticate to Google Sheets
         id: google-auth
         uses: google-github-actions/auth@v2
@@ -209,10 +209,19 @@ jobs:
           service_account: reporter-bot@nzf-energy-reporter.iam.gserviceaccount.com
           token_format: access_token
           access_token_scopes: https://www.googleapis.com/auth/spreadsheets.readonly
-      - name: Refresh current monthly gas procurement
+      - name: Validate current gas worksheet without writing
+        if: inputs.task == 'check_gas_procurement'
         env:
           GOOGLE_SHEETS_ACCESS_TOKEN: ${{ steps.google-auth.outputs.access_token }}
-        run: python -m market_forecast.cli import-gas-current --write
+        run: python -m market_forecast.cli import-gas-current
+      - name: Refresh current monthly gas procurement
+        if: github.event_name == 'schedule' || inputs.task == 'gas_procurement'
+        env:
+          GOOGLE_SHEETS_ACCESS_TOKEN: ${{ steps.google-auth.outputs.access_token }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          test -n "$DATABASE_URL"
+          python -m market_forecast.cli import-gas-current --write
 
   power_profile:
     if: >-

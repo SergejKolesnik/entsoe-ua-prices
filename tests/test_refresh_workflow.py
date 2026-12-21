@@ -59,7 +59,14 @@ class RefreshWorkflowTests(unittest.TestCase):
         self.assertIn("id-token: write", gas_job)
         self.assertIn("google-github-actions/auth@v2", gas_job)
         self.assertIn("GOOGLE_SHEETS_ACCESS_TOKEN", gas_job)
-        self.assertIn("import-gas-current --write", gas_job)
+        self.assertIn("- check_gas_procurement", workflow)
+        check, refresh = gas_job.split("      - name: Refresh current monthly gas procurement")
+        self.assertIn("if: inputs.task == 'check_gas_procurement'", check)
+        self.assertIn("run: python -m market_forecast.cli import-gas-current\n", check)
+        self.assertNotIn("DATABASE_URL", check)
+        self.assertNotIn("--write", check)
+        self.assertIn("if: github.event_name == 'schedule' || inputs.task == 'gas_procurement'", refresh)
+        self.assertIn("import-gas-current --write", refresh)
 
 
 if __name__ == "__main__":
