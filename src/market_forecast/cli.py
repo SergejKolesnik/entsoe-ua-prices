@@ -682,7 +682,10 @@ def main(argv: list[str] | None = None) -> int:
         from market_forecast.sources import GoogleSheetsGasSource
 
         settings = Settings.from_environment()
-        response = GoogleSheetsGasSource(settings.require_gas_spreadsheet_id()).fetch_worksheet(args.sheet_name)
+        response = GoogleSheetsGasSource(
+            settings.require_gas_spreadsheet_id(),
+            access_token=settings.google_sheets_access_token,
+        ).fetch_worksheet(args.sheet_name)
         artifact = RawArtifactStore(settings.raw_data_directory).save(
             response.require_content(), "gas-annual", date(args.year, 1, 1), "csv"
         )
@@ -711,6 +714,7 @@ def main(argv: list[str] | None = None) -> int:
         response = GoogleSheetsGasSource(
             settings.require_gas_spreadsheet_id(),
             timeout_seconds=settings.request_timeout_seconds,
+            access_token=settings.google_sheets_access_token,
         ).fetch_worksheet(args.sheet_name)
         month, days = parse_gas_procurement_csv(
             response.require_content(), args.month, args.sheet_name
@@ -736,7 +740,10 @@ def main(argv: list[str] | None = None) -> int:
         if args.month.day != 1:
             raise SystemExit("--month must be the first day of a month (YYYY-MM-01)")
         settings = Settings.from_environment()
-        source = GoogleSheetsGasSource(settings.require_gas_spreadsheet_id(), settings.request_timeout_seconds)
+        source = GoogleSheetsGasSource(
+            settings.require_gas_spreadsheet_id(), settings.request_timeout_seconds,
+            settings.google_sheets_access_token,
+        )
         failures = []
         for sheet_name in current_gas_worksheet_candidates(args.month):
             try:
@@ -810,7 +817,8 @@ def main(argv: list[str] | None = None) -> int:
             raise SystemExit("--month must be the first day of a month (YYYY-MM-01)")
         settings = Settings.from_environment()
         response = GoogleSheetsGasSource(
-            settings.require_gas_spreadsheet_id(), settings.request_timeout_seconds
+            settings.require_gas_spreadsheet_id(), settings.request_timeout_seconds,
+            settings.google_sheets_access_token,
         ).fetch_worksheet(args.sheet_name)
         artifact = RawArtifactStore(settings.raw_data_directory).save(
             response.require_content(), "gas-legacy-price", args.month, "csv"
@@ -838,7 +846,8 @@ def main(argv: list[str] | None = None) -> int:
             raise SystemExit("--month must be the first day of a month (YYYY-MM-01)")
         settings = Settings.from_environment()
         response = GoogleSheetsGasSource(
-            settings.require_gas_spreadsheet_id(), settings.request_timeout_seconds
+            settings.require_gas_spreadsheet_id(), settings.request_timeout_seconds,
+            settings.google_sheets_access_token,
         ).fetch_worksheet(args.sheet_name)
         artifact = RawArtifactStore(settings.raw_data_directory).save(
             response.require_content(), "gas-consumption-fact", args.month, "csv"
@@ -876,7 +885,8 @@ def main(argv: list[str] | None = None) -> int:
             raise SystemExit("Gas price snapshot range must use ordered first-of-month dates")
         settings = Settings.from_environment()
         response = GoogleSheetsGasSource(
-            settings.require_gas_spreadsheet_id(), settings.request_timeout_seconds
+            settings.require_gas_spreadsheet_id(), settings.request_timeout_seconds,
+            settings.google_sheets_access_token,
         ).fetch_worksheet(args.sheet_name)
         artifact = RawArtifactStore(settings.raw_data_directory).save(
             response.require_content(), "gas-price-snapshot", args.date_from, "csv"
@@ -909,7 +919,10 @@ def main(argv: list[str] | None = None) -> int:
         if not worksheets:
             raise SystemExit("No audited historical gas price worksheets in the requested range")
         settings = Settings.from_environment()
-        source = GoogleSheetsGasSource(settings.require_gas_spreadsheet_id(), settings.request_timeout_seconds)
+        source = GoogleSheetsGasSource(
+            settings.require_gas_spreadsheet_id(), settings.request_timeout_seconds,
+            settings.google_sheets_access_token,
+        )
         artifact_store = RawArtifactStore(settings.raw_data_directory)
         parsed = []
         for item in worksheets:

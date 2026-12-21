@@ -19,7 +19,7 @@ def fetch_gas_index(source: str) -> RawResponse:
     if source not in urls:
         raise ValueError("Unknown gas source")
     url, accepted_types = urls[source]
-    with requests.get(url, timeout=(10, 40), stream=True, allow_redirects=False) as response:
+    with requests.get(url, timeout=(10, 40), stream=True, allow_redirects=True) as response:
         if response.status_code != 200:
             raise ValueError(f"Unexpected HTTP status {response.status_code} for {source}")
         content_type = response.headers.get("Content-Type", "").split(";")[0].lower().strip()
@@ -46,7 +46,7 @@ def fetch_ueex_margin_for_date(gas_day: str) -> RawResponse:
         headers={"Referer": UEEX_MARGIN_URL},
         timeout=(10, 40),
         stream=True,
-        allow_redirects=False,
+        allow_redirects=True,
     ) as response:
         if response.status_code != 200:
             raise ValueError(f"Unexpected HTTP status {response.status_code} for UEEX margin history")
@@ -73,7 +73,7 @@ def fetch_ueex_monthly_for_month(month: date) -> RawResponse:
         params={"m_w": f"{month.month:02d}", "y_w": str(month.year)},
         timeout=(10, 40),
         stream=True,
-        allow_redirects=False,
+        allow_redirects=True,
     ) as response:
         if response.status_code != 200:
             raise ValueError(f"Unexpected HTTP status {response.status_code} for UEEX monthly history")
