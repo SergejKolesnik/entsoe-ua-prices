@@ -186,7 +186,7 @@ class GasIndexTests(unittest.TestCase):
         response.headers = {"Content-Type": "application/csv"}
         response.iter_content.return_value = [b"abc"]
         self.assertEqual(fetch_gas_index("ceghix").content, b"abc")
-        self.assertFalse(get.call_args.kwargs["allow_redirects"])
+        self.assertTrue(get.call_args.kwargs["allow_redirects"])
         for status, content_type, chunks in ((302, "application/csv", [b"x"]),
                                             (200, "text/html", [b"x"]),
                                             (200, "application/csv", []),

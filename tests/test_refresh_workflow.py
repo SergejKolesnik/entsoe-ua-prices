@@ -50,6 +50,17 @@ class RefreshWorkflowTests(unittest.TestCase):
         self.assertNotIn("database_url:\n", workflow.lower())
         self.assertNotIn("entsoe_token:\n", workflow.lower())
 
+    def test_gas_procurement_uses_oauth_for_private_sheet(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+
+        start = workflow.index("  gas_procurement:")
+        end = workflow.index("  power_profile:", start)
+        gas_job = workflow[start:end]
+        self.assertIn("id-token: write", gas_job)
+        self.assertIn("google-github-actions/auth@v2", gas_job)
+        self.assertIn("GOOGLE_SHEETS_ACCESS_TOKEN", gas_job)
+        self.assertIn("import-gas-current --write", gas_job)
+
 
 if __name__ == "__main__":
     unittest.main()

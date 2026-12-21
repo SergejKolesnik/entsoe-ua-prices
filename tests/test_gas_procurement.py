@@ -88,6 +88,21 @@ class GasProcurementTests(unittest.TestCase):
                 GoogleSheetsGasSource("abc_123").fetch_worksheet("Газ вересень")
         self.assertEqual(get.call_args.args[0].split("?")[0], "https://docs.google.com/spreadsheets/d/abc_123/gviz/tq")
 
+    def test_source_reads_private_sheet_through_authorized_values_api(self):
+        response = Mock(
+            status_code=200,
+            headers={"Content-Type": "application/json"},
+        )
+        response.json.return_value = {
+            "valueRanges": [{"values": [["header", "value"], ["a", "1"]]}]
+        }
+        response.raise_for_status.return_value = None
+        with patch("market_forecast.sources.google_sheets_gas.requests.get", return_value=response) as get:
+            raw = GoogleSheetsGasSource("abc_123", access_token="token").fetch_worksheet("Газ вересень")
+        self.assertEqual(raw.content, b"header,value\na,1\n")
+        self.assertEqual(get.call_args.kwargs["headers"]["Authorization"], "Bearer token")
+        self.assertIn("sheets.googleapis.com/v4/spreadsheets/abc_123/values:batchGet", get.call_args.args[0])
+
     def test_repository_upserts_mutable_month_and_preserves_null_actuals(self):
         month, days = parse_gas_procurement_csv(CSV, date(2026, 9, 1), "sheet")
         with tempfile.TemporaryDirectory() as directory:
