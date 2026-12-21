@@ -4,6 +4,7 @@ from dataclasses import replace
 from datetime import datetime, timezone
 from decimal import Decimal
 import json
+import re
 from pathlib import Path
 import tempfile
 import unittest
@@ -102,6 +103,32 @@ class GasIndexTests(unittest.TestCase):
     def test_ueex_missing_is_explicit(self):
         result = parse_ueex(raw(HTML.replace("18&nbsp;000,12", "-"), "ueex"), NOW)
         self.assertEqual((len(result.observations), result.missing_prices), (2, 1))
+
+    def test_current_weighted_table_uses_row_fixing_dates_and_plain_uah(self):
+        html = HTML.replace('<h6>станом на&nbsp;08.09.2026</h6>', '').replace(
+            '<table class=', '<table id="gas-weighted-table" class='
+        )
+        html = re.sub(r"<span class=u>(.*?)</span><span class=e>.*?</span>", r"\1", html)
+        html = html.replace("01.09.2026", "08.09.2026")
+        rows = parse_ueex(raw(html, "ueex"), NOW).observations
+        self.assertEqual([row.price for row in rows], [
+            Decimal("18000.12"), Decimal("17000.34"), Decimal("19000.56"),
+        ])
+        self.assertEqual(rows[0].quote_date.isoformat(), "2026-09-08")
+        with self.assertRaisesRegex(ValueError, "Invalid price token"):
+            parse_ueex(raw(html.replace("18&nbsp;000,12", "18&nbsp;000,12 EUR"), "ueex"), NOW)
+
+    def test_current_margin_table_reads_unique_gas_day_input(self):
+        input_tag = '<input value="08.09.2026" id="gas-margin-date">'
+        html = input_tag + MARGIN.split("\n", 1)[1].replace(
+            'id="ogts_table"',
+            'aria-label="Маржинальна ціна продажу та маржинальна ціна придбання"',
+        )
+        rows = parse_ueex_margin(raw(html, "ueex_margin"), NOW).observations
+        self.assertEqual(rows[-1].quote_date.isoformat(), "2026-09-08")
+        self.assertEqual(rows[-1].price, Decimal("20185.00"))
+        with self.assertRaisesRegex(ValueError, "Expected one UEEX margin gas day"):
+            parse_ueex_margin(raw(input_tag + html, "ueex_margin"), NOW)
 
     def test_ueex_margin_uses_only_explicit_no_vat_rows(self):
         rows = parse_ueex_margin(raw(MARGIN, "ueex_margin"), NOW).observations

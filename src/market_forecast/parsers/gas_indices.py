@@ -102,6 +102,7 @@ class _WeightedTable(HTMLParser):
         self.row = None
         self.cell = None
         self.span = None
+        self.plain_prices = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -110,6 +111,7 @@ class _WeightedTable(HTMLParser):
         if tag == "table" and "weighted" in attrs.get("class", "").split():
             self.tables += 1
             self.active = True
+            self.plain_prices = attrs.get("id") == "gas-weighted-table"
         if not self.active:
             return
         if tag == "tr":
@@ -196,6 +198,13 @@ def parse_ueex(raw: RawResponse, retrieved_at: datetime) -> ParseResult:
                 snapshot_dates.append(datetime.strptime(token, "%d.%m.%Y").date())
             except ValueError as exc:
                 raise ValueError(f"Invalid UEEX fixing date: {token!r}") from exc
+    elif parser.plain_prices:
+        for cells in body:
+            label = " ".join(cells[0]["text"].split()) if cells else ""
+            fixing = re.search(r"\((\d{2}\.\d{2}\.\d{4})\)$", label)
+            if fixing is None:
+                raise ValueError("Missing UEEX fixing date")
+            snapshot_dates.append(datetime.strptime(fixing[1], "%d.%m.%Y").date())
     else:
         dates = re.findall(r"станом на\s*(\d{2}\.\d{2}\.\d{4})", unescape(content))
         if len(dates) != 1:
@@ -232,12 +241,18 @@ def parse_ueex(raw: RawResponse, retrieved_at: datetime) -> ParseResult:
             legacy += 1
             continue
         for cell, terms in zip(price_cells, ("all", "prepayment", "postpayment")):
-            if not cell["uah"] and not cell["text"].strip():
+            if parser.plain_prices and not cell["uah"]:
+                token = " ".join(cell["text"].split())
+                if not token or token == "-":
+                    missing += 1
+                    continue
+            elif not cell["uah"] and not cell["text"].strip():
                 missing += 1
                 continue
-            if len(cell["uah"]) != 1:
-                raise ValueError("Expected one explicit UAH value per UEEX cell")
-            token = cell["uah"][0].strip()
+            else:
+                if len(cell["uah"]) != 1:
+                    raise ValueError("Expected one explicit UAH value per UEEX cell")
+                token = cell["uah"][0].strip()
             if token == "-":
                 missing += 1
                 continue
@@ -256,10 +271,16 @@ class _MarginTable(HTMLParser):
         self.rows: list[list[str]] = []
         self.row: list[str] | None = None
         self.cell: str | None = None
+        self.gas_days: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = dict(attrs)
-        if tag == "table" and attributes.get("id") == "ogts_table":
+        if tag == "input" and attributes.get("id") == "gas-margin-date":
+            self.gas_days.append(attributes.get("value") or "")
+        if tag == "table" and (
+            attributes.get("id") == "ogts_table"
+            or attributes.get("aria-label") == "Маржинальна ціна продажу та маржинальна ціна придбання"
+        ):
             if self.active or self.tables:
                 raise ValueError("Expected one UEEX margin table")
             self.active = True
@@ -319,6 +340,20 @@ def parse_ueex_margin(
     if historical:
         ajax_days = re.findall(r"\|(\d{4}-\d{2}-\d{2})\|", content)
         gas_days = [(ajax_days[0], "")] if len(ajax_days) == 1 else []
+    parser = _MarginTable()
+    if historical:
+        rows_html = content.split("|", 1)[0]
+        parser.feed('<table id="ogts_table">' + rows_html + "</table>")
+    else:
+        parser.feed(content)
+    parser.close()
+    if parser.gas_days:
+        if historical or gas_days or any(
+            not re.fullmatch(r"\d{2}\.\d{2}\.\d{4}", value)
+            for value in parser.gas_days
+        ):
+            raise ValueError("Invalid or ambiguous UEEX margin gas day")
+        gas_days = [(value, "") for value in parser.gas_days]
     if len(gas_days) != 1:
         raise ValueError("Expected one UEEX margin gas day")
     gas_day_text = next(value for value in gas_days[0] if value)
@@ -328,13 +363,6 @@ def parse_ueex_margin(
     )
     if not historical:
         validate_snapshot_date(gas_day, retrieved_at)
-    parser = _MarginTable()
-    if historical:
-        rows_html = content.split("|", 1)[0]
-        parser.feed('<table id="ogts_table">' + rows_html + "</table>")
-    else:
-        parser.feed(content)
-    parser.close()
     if parser.tables != 1 or parser.active:
         raise ValueError("Expected one complete UEEX margin table")
     expected = {
