@@ -221,7 +221,12 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
           test -n "$DATABASE_URL"
-          python -m market_forecast.cli import-gas-current --write
+          for month in 2026-10-01 2026-11-01; do
+            python -m market_forecast.cli import-gas-current --month "$month"
+          done
+          for month in 2026-10-01 2026-11-01; do
+            python -m market_forecast.cli import-gas-current --month "$month" --write
+          done
 
   power_profile:
     if: >-
