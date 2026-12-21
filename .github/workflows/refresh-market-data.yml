@@ -221,12 +221,19 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
           test -n "$DATABASE_URL"
-          for month in 2026-10-01 2026-11-01; do
-            python -m market_forecast.cli import-gas-current --month "$month"
-          done
-          for month in 2026-10-01 2026-11-01; do
-            python -m market_forecast.cli import-gas-current --month "$month" --write
-          done
+          python - <<'PY'
+          from market_forecast.config import Settings
+          from market_forecast.sources import GoogleSheetsGasSource
+          from market_forecast.parsers import parse_gas_procurement_csv
+          from market_forecast.persistence import PostgresMarketRepository
+          from datetime import date, datetime, timezone
+          s = Settings.from_environment()
+          name = "9 ціна газу у вересні 26"
+          raw = GoogleSheetsGasSource(s.require_gas_spreadsheet_id(), access_token=s.require_google_sheets_access_token()).fetch_worksheet(name)
+          _, days = parse_gas_procurement_csv(raw.require_content(), date(2026,9,1), name)
+          last, = [d for d in days if d.delivery_date == date(2026,9,30) and d.actual_volume_m3 is not None]
+          print(PostgresMarketRepository(s.database_url).store_gas_consumption_days([last], datetime.now(timezone.utc)))
+          PY
 
   power_profile:
     if: >-
