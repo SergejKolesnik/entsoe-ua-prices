@@ -31,6 +31,7 @@ on:
           - intraday
           - context
           - gas_indices
+          - ueex_monthly
           - gas_procurement
           - check_gas_procurement
           - power_profile
@@ -62,7 +63,7 @@ on:
           - HU
            - RO
       gas_month:
-        description: Gas fact month (YYYY-MM-01; used with gas_fact)
+        description: Gas fact or UEEX quote month (YYYY-MM-01)
         required: false
         type: string
       gas_sheet:
@@ -157,7 +158,7 @@ jobs:
   gas_indices:
     if: >-
       github.event_name == 'workflow_dispatch' &&
-      (inputs.task == 'all' || inputs.task == 'gas_indices') ||
+      (inputs.task == 'all' || inputs.task == 'gas_indices' || inputs.task == 'ueex_monthly') ||
       github.event_name == 'schedule' && github.event.schedule == '15 10 * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -176,7 +177,14 @@ jobs:
         shell: bash
         run: test -n "$DATABASE_URL"
       - name: Refresh public gas-market indicators
+        id: public_indices
+        if: inputs.task != 'ueex_monthly'
         run: python -m market_forecast.cli import-gas-indices --write
+      - name: Recover missing monthly UEEX prices
+        if: success() || (failure() && steps.public_indices.outcome == 'failure')
+        env:
+          QUOTE_MONTH: ${{ inputs.task == 'ueex_monthly' && inputs.gas_month || '' }}
+        run: python -m market_forecast.cli import-ueex-monthly --write ${QUOTE_MONTH:+--month "$QUOTE_MONTH"}
 
   gas_procurement:
     if: >-

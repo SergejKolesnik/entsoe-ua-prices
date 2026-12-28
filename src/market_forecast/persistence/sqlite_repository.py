@@ -403,32 +403,35 @@ class SQLiteMarketRepository:
                 for row in rows]
 
     def store_gas_market_indices(
-        self, observations: Iterable[GasIndexObservation]
+        self, observations: Iterable[GasIndexObservation], *, insert_only: bool = False,
     ) -> int:
-        """Upsert validated public gas indicators, preserving the latest source snapshot."""
+        """Store indicators, optionally preserving existing quotes during recovery."""
 
         rows = list(observations)
         if not rows:
             raise ValueError("Gas market index import has no observations")
+        on_conflict = "NOTHING" if insert_only else """UPDATE SET
+                           price = excluded.price, currency = excluded.currency, unit = excluded.unit,
+                           vat = excluded.vat, source_url = excluded.source_url,
+                           raw_sha256 = excluded.raw_sha256, available_at_utc = excluded.available_at_utc"""
+        written = 0
         self.initialize()
         with closing(self._connect()) as connection, connection:
             for row in rows:
-                connection.execute(
+                cursor = connection.execute(
                     """INSERT INTO gas_market_indices (
                            series, quote_date, delivery_date, price, currency, unit, vat,
                            payment_terms, source_url, raw_sha256, available_at_utc
                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                       ON CONFLICT(series, quote_date, delivery_date, payment_terms) DO UPDATE SET
-                           price = excluded.price, currency = excluded.currency, unit = excluded.unit,
-                           vat = excluded.vat, source_url = excluded.source_url,
-                           raw_sha256 = excluded.raw_sha256, available_at_utc = excluded.available_at_utc""",
+                       ON CONFLICT(series, quote_date, delivery_date, payment_terms) DO """ + on_conflict,
                     (
                         row.series, row.quote_date.isoformat(), row.delivery_date.isoformat(),
                         str(row.price), row.currency, row.unit, row.vat, row.payment_terms,
                         row.source_url, row.raw_sha256, _utc_iso(row.available_at, "available_at_utc"),
                     ),
                 )
-        return len(rows)
+                written += cursor.rowcount
+        return written
 
     def list_gas_market_indices(
         self, date_from: date | None = None, date_to: date | None = None,

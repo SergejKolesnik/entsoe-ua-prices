@@ -1,7 +1,7 @@
 """Synthetic format fixtures; no copied source history or network calls."""
 
 from dataclasses import replace
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from decimal import Decimal
 import json
 import re
@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import patch, MagicMock
 
 from market_forecast.gas_indices_dry_run import run
-from market_forecast.parsers.gas_indices import CEGH_HEADER, parse_ceghix, parse_ueex, parse_ueex_margin
+from market_forecast.parsers.gas_indices import CEGH_HEADER, parse_ceghix, parse_ueex, parse_ueex_margin, parse_ueex_month
 from market_forecast.sources.base import RawResponse
 from market_forecast.sources.gas_indices import CEGHIX_URL, UEEX_MARGIN_URL, UEEX_URL, fetch_gas_index
 
@@ -70,6 +70,37 @@ class GasIndexTests(unittest.TestCase):
         text = CSV + CSV.splitlines()[1].replace('2026-09-09', '2026-09-08').replace('40.123', '-')
         with self.assertRaisesRegex(ValueError, 'delivery must follow'):
             parse_ceghix(raw(text), NOW)
+
+    def test_calendar_requires_all_days_and_keeps_payment_gaps(self):
+        month = date(2026, 8, 1)
+        records = [
+            dict(key=f"2026-08-{day:02}-2026-09", date=f"{day:02}.08.2026",
+                 resource="2026-09", fixDate=None, all={"uah": "12 345,67"},
+                 pre=None, post={"uah": "12 345,67"})
+            for day in range(10, 16)
+        ]
+        links = "".join(f'y_w=2026&amp;m_w=08&amp;d_w={d}#weighted"' for d in range(10, 16))
+
+        def parse(rows, selected=month):
+            payload = json.dumps({"rows": rows}, separators=(",", ":"))
+            scripts = "".join(
+                f"<script>self.__next_f.push({json.dumps([1, part], separators=(',', ':'))})</script>"
+                for part in (payload[:50], payload[50:])
+            )
+            response = raw(HTML + links + scripts, "ueex")
+            return parse_ueex_month(replace(response, source_url=UEEX_URL.rstrip("/") + "?m_w=08&y_w=2026"),
+                                    NOW, selected)
+
+        result = parse(records)
+        self.assertEqual(len(result.observations), 12)
+        self.assertEqual(result.missing_prices, 6)
+        self.assertEqual(result.observations[-1].price, Decimal("12345.67"))
+        self.assertEqual(result.observations[-1].payment_terms, "postpayment")
+        for invalid in (records[:5], records + records[:1], [dict(records[0], key="bad")]):
+            with self.assertRaises(ValueError):
+                parse(invalid)
+        with self.assertRaises(ValueError):
+            parse(records, date(2026, 9, 1))
 
     def test_ueex_rejects_html_that_could_truncate_prices(self):
         for html in (
