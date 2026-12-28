@@ -1,6 +1,7 @@
 """Version-one parsers for verified public CEGH CSV and UEEX weighted HTML."""
 
 import csv
+import json
 from dataclasses import dataclass
 from datetime import date, datetime
 from decimal import Decimal
@@ -162,6 +163,52 @@ class _WeightedTable(HTMLParser):
             if self.row is not None or self.cell is not None or self.span is not None:
                 raise ValueError("Unclosed UEEX table contents")
             self.active = False
+
+
+def parse_ueex_month(raw: RawResponse, retrieved_at: datetime, month: date) -> ParseResult:
+    """Read the full calendar behind UEEX's five-row HTML preview."""
+    content = _content_from_allowed(raw, UEEX_URL, UEEX_URL.rstrip("/"))
+    if month.day != 1 or month > retrieved_at.date():
+        raise ValueError("Invalid UEEX calendar month")
+    if "З 1 липня 2022 року" not in content or "без урахування ПДВ" not in content:
+        raise ValueError("Missing UEEX VAT regime notice")
+
+    # Next.js can split the array across several script elements.
+    payload = "".join(json.loads(chunk)[1] for chunk in re.findall(
+        r'self\.__next_f\.push\((\[1,.*?\])\)</script>', content
+    ))
+    tables = []
+    for match in re.finditer(r'"rows":(?=\[\{"key":)', payload):
+        records, _ = json.JSONDecoder().raw_decode(payload, match.end())
+        if "fixDate" in records[0]:
+            tables.append(records)
+    if len(tables) != 1:
+        raise ValueError("Expected one UEEX weighted calendar")
+    days = {int(day) for day in re.findall(
+        rf'y_w={month:%Y}&amp;m_w={month:%m}&amp;d_w=(\d{{2}})#weighted"', content
+    )}
+    digest = sha256(raw.content).hexdigest()
+    rows, missing = [], 0
+    for record in tables[0]:
+        quoted = datetime.strptime(record["date"], "%d.%m.%Y").date()
+        delivery = date.fromisoformat(record["resource"] + "-01")
+        if (quoted.replace(day=1) != month or record["fixDate"] is not None
+                or record["key"] != f"{quoted}-{delivery:%Y-%m}"):
+            raise ValueError("Mismatched UEEX calendar record")
+        for key, terms in (("all", "all"), ("pre", "prepayment"), ("post", "postpayment")):
+            cell = record[key]
+            if cell is None:
+                missing += 1
+                continue
+            rows.append(GasIndexObservation(
+                "UEEX_MONTHLY_VTT", quoted, delivery, _price(cell["uah"], True),
+                "UAH", "1000m3", "excluded", terms, raw.source_url, digest, retrieved_at,
+            ))
+    if not days or {row.quote_date.day for row in rows} != days:
+        raise ValueError("Incomplete UEEX calendar")
+    if retrieved_at.date().replace(day=1) == month:
+        validate_snapshot_date(max(row.quote_date for row in rows), retrieved_at)
+    return _finish(rows, missing)
 
 
 def parse_ueex(raw: RawResponse, retrieved_at: datetime) -> ParseResult:

@@ -174,6 +174,9 @@ def build_parser() -> argparse.ArgumentParser:
         help="Validate public gas-market indicators; write only with --write.",
     )
     gas_indices.add_argument("--write", action="store_true")
+    monthly = subparsers.add_parser("import-ueex-monthly", help="Recover missing UEEX calendar prices.")
+    monthly.add_argument("--month", type=date.fromisoformat, help="Quote month YYYY-MM-01")
+    monthly.add_argument("--write", action="store_true")
     gas_history = subparsers.add_parser(
         "import-gas-history",
         help="Backfill official UEEX daily margin and monthly gas indicators; write only with --write.",
@@ -209,6 +212,33 @@ def main(argv: list[str] | None = None) -> int:
         )
         repository.initialize()
         print("Initialized configured market database")
+        return 0
+    if args.command == "import-ueex-monthly":
+        from datetime import datetime, timezone
+
+        from market_forecast.config import Settings
+        from market_forecast.parsers.gas_indices import parse_ueex_month
+        from market_forecast.persistence import RawArtifactStore, create_market_repository
+        from market_forecast.sources.gas_indices import fetch_ueex_monthly_for_month
+
+        settings = Settings.from_environment()
+        retrieved_at = datetime.now(timezone.utc)
+        month = args.month or retrieved_at.date().replace(day=1)
+        raw = fetch_ueex_monthly_for_month(month)
+        RawArtifactStore(settings.raw_data_directory).save(
+            raw.content, "gas-ueex-monthly-history", month, "html"
+        )
+        result = parse_ueex_month(raw, retrieved_at, month)
+        written = None
+        if args.write:
+            written = create_market_repository(
+                settings.database_path, settings.database_url
+            ).store_gas_market_indices(result.observations, insert_only=True)
+        print(json.dumps({
+            "month": month.isoformat(), "observations": len(result.observations),
+            "latest": max(row.quote_date for row in result.observations).isoformat(),
+            "missing_prices": result.missing_prices, "inserted": written,
+        }))
         return 0
     if args.command == "import-gas-indices":
         from datetime import datetime, timezone
@@ -260,7 +290,7 @@ def main(argv: list[str] | None = None) -> int:
         from datetime import datetime, timezone
 
         from market_forecast.config import Settings
-        from market_forecast.parsers.gas_indices import parse_ueex, parse_ueex_margin
+        from market_forecast.parsers.gas_indices import parse_ueex_month, parse_ueex_margin
         from market_forecast.persistence import RawArtifactStore, create_market_repository
         from market_forecast.sources.gas_indices import (
             fetch_ueex_margin_for_date, fetch_ueex_monthly_for_month,
@@ -292,7 +322,7 @@ def main(argv: list[str] | None = None) -> int:
 
         monthly_raw = fetch_ueex_monthly_for_month(args.month)
         artifact_store.save(monthly_raw.content, "gas-ueex-monthly-history", args.month, "html")
-        monthly_result = parse_ueex(monthly_raw, retrieved_at)
+        monthly_result = parse_ueex_month(monthly_raw, retrieved_at, args.month)
         observations.extend(monthly_result.observations)
 
         written = None

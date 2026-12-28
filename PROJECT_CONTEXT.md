@@ -67,16 +67,14 @@ Phase 5: publication foundation. Durable ingestion, automated refresh, analytics
 - The VDR prototype is a separate bounded context: quarterly official CSV artifacts are parsed into their full hourly price-range and liquidity fields, with a strict 23/24/25-period Kyiv-day contract. It is never merged into DAM prices. Migration 007 and an explicitly approved write/import are required before the public VDR tab can show data.
 - Commercial gas-fact worksheets that omit price components use a separate strict parser and only upsert daily requested and actual consumption. They must contain every day in the reporting month and reconciled monthly totals; they never create or alter procurement-price rows. Any small total difference requires an explicit, logged import tolerance confirmed by the source owner.
 - Audited legacy price worksheets with merged labels are also isolated from consumption: their explicit commodity, distribution, and capacity components produce the VAT-exclusive total only after a verified source-specific contract. They write to price history and never imply a consumption fact.
-- Public gas benchmarks remain an isolated local dry run. CEGHIX DA stays in
-  EUR/MWh with unspecified VAT; UEEX monthly and margin series stay in
-  UAH/1000m3 excluding VAT. Raw hashes and retrieval timestamps are retained,
-  missing values remain explicit. The `import-gas-indices` command now persists
-  the validated source-native observations and the dashboard renders UEEX
-  margin series on a separate public-market tab from internal procurement.
-  The 2026-09-21 live run
-  validated 15 CEGHIX, 139 monthly UEEX, and 3 UEEX margin observations; a
-  production Neon migration and scheduled refresh still require separate
-  rollout approval.
+- The daily gas_indices job runs at 10:15 Kyiv time. It refreshes public
+  benchmarks and recovers missing UEEX monthly quotes from the full calendar.
+  For a single quote month use the ueex_monthly task with gas_month YYYY-MM-01
+  or run python -m market_forecast.cli import-ueex-monthly --month YYYY-MM-01.
+  The CLI defaults to dry-run. With --write it only inserts absent keys.
+  Calendar dates are publication days, distinct from delivery months and
+  the latest fixing in the summary. Missing payment prices remain absent.
+  UEEX uses UAH/1000m3 excluding VAT. CEGHIX DA uses EUR/MWh.
 
 ## Security note
 

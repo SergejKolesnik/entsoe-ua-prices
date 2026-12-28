@@ -42,6 +42,8 @@ class PersistenceTests(unittest.TestCase):
                               available_at=datetime(2026, 9, 28, 7, tzinfo=timezone.utc))
 
             self.assertEqual(repository.store_gas_market_indices([first]), 1)
+            self.assertEqual(repository.store_gas_market_indices([revised], insert_only=True), 0)
+            self.assertEqual(repository.list_gas_market_indices()[0][3], first.price)
             self.assertEqual(repository.store_gas_market_indices([revised]), 1)
 
             rows = repository.list_gas_market_indices()
