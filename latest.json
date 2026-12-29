@@ -2,25 +2,25 @@
   "context": {
     "cross_border_flows": [
       {
-        "covered_export_hours": 0,
-        "covered_import_hours": 0,
+        "covered_export_hours": 24,
+        "covered_import_hours": 24,
         "expected_hours": 24,
         "export_mwh": 0,
-        "import_mwh": 0,
+        "import_mwh": 6763.375,
         "market": "PL",
-        "net_import_mwh": 0,
-        "status": "unavailable",
+        "net_import_mwh": 6763.375,
+        "status": "complete",
         "unit": "MWh"
       },
       {
-        "covered_export_hours": 0,
-        "covered_import_hours": 0,
+        "covered_export_hours": 24,
+        "covered_import_hours": 24,
         "expected_hours": 24,
         "export_mwh": 0,
-        "import_mwh": 0,
+        "import_mwh": 21974.725,
         "market": "SK",
-        "net_import_mwh": 0,
-        "status": "unavailable",
+        "net_import_mwh": 21974.725,
+        "status": "complete",
         "unit": "MWh"
       },
       {
@@ -372,7 +372,7 @@
     }
   },
   "delivery_date": "2026-12-28",
-  "generated_at": "2026-12-27T19:58:20.213518Z",
+  "generated_at": "2026-12-29T00:17:21.949643Z",
   "hourly": [
     {
       "bidding_zone": "UA-IPS",
@@ -717,10 +717,10 @@
     "ukrainian_dam": {
       "bidding_zone": "UA-IPS",
       "latest_collection_attempt": {
-        "attempted_at_utc": "2026-12-27T18:19:11.457861Z",
-        "delivery_date": "2026-12-28",
+        "attempted_at_utc": "2026-12-28T23:09:13.007837Z",
+        "delivery_date": "2026-12-30",
         "inserted_records": 0,
-        "status": "collected"
+        "status": "unpublished"
       },
       "latest_ingested_at": "2026-12-27T18:00:53.388735Z",
       "source": "Market Operator of Ukraine",
